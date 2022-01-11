@@ -5,14 +5,14 @@
 ### Print
 
 > ```
-> print -> value => :ok
+> print -> value => value
 > ```
 >
 >- `value` Any value
 >
 > Prints `value`
 >
-> **Returns** `:ok`
+> **Returns** `value` (same valued supplied as parameter)
 
 ### Call
 
