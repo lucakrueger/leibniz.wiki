@@ -1,6 +1,6 @@
 # Standard Library
 
-## Builtin (always bundle, can't be imported)
+## Builtin (always bundled, can't be imported)
 
 ### Print
 
