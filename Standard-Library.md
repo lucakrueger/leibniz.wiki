@@ -146,3 +146,16 @@
 > If `condition = :true` **returns** `success`
 >
 > If `condition = :false` **returns** `fail`
+
+## Api
+
+> ```
+> route -> url function => value
+> ```
+>
+> Resolve a url and execute the correct route
+>
+> `url` a string in the format `/.../.../...`
+> `function` a function (with the parameters `url`, args)
+>
+> **Returns** `value`
