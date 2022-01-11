@@ -12,7 +12,7 @@
 >
 > Prints `value`
 >
-> **Returns** `value` (same valued supplied as parameter)
+> **Returns** `value` (same valued that was supplied as parameter)
 
 ### Call
 
