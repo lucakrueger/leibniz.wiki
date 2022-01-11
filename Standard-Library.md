@@ -14,6 +14,56 @@
 >
 > **Returns** `:ok`
 
+### Call
+
+> ```
+> call -> function list => value
+> ```
+>
+> Calls a function with given arguments
+>
+> `function` function with supplied arguments as parameters
+> `list` a list
+>
+> **Returns** `value` The returned value of the called function
+
+### Range
+
+> ```
+> range -> min max => list
+> ```
+>
+> Creates a list containing all whole numbers between `min` and `max`
+>
+> `min` Number
+> `max` Number
+>
+> **Returns** `list`
+
+### Len
+
+> ```
+> len -> list => number
+> ```
+>
+> Get the length of a list
+>
+> `list` a list
+>
+> **Returns** `number`
+
+### Identical
+
+> ```
+> identical -> list => :true | :false
+> ```
+>
+> Check if all elements in list are identical
+>
+> `list` a list
+>
+> **Returns** `:true` or `:false`
+
 ### Splice
 
 > ```
@@ -39,7 +89,7 @@
 > Goes over every item in `list` and executes `function`. The returning value will be the next result. If the end is reached, `result` will be returned
 >
 >- `list` a list
->- `function` a functions (with the parameters `elem, index, list, result` defined) Example: `iter -> elem index list result`
+>- `function` a function (with the parameters `elem, index, list, result` defined). Example: `iter -> elem index list result`
 > - - `elem` Current element
 > - - `index` Current index
 > - - `list` Whole list
