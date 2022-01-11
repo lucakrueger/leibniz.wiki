@@ -22,8 +22,8 @@
 >
 > Calls a function with given arguments
 >
-> `function` function with supplied arguments as parameters
-> `list` a list
+>- `function` function with supplied arguments as parameters
+>- `list` a list
 >
 > **Returns** `value` The returned value of the called function
 
@@ -35,8 +35,8 @@
 >
 > Creates a list containing all whole numbers between `min` and `max`
 >
-> `min` Number
-> `max` Number
+>- `min` Number
+>- `max` Number
 >
 > **Returns** `list`
 
@@ -48,7 +48,7 @@
 >
 > Get the length of a list
 >
-> `list` a list
+>- `list` a list
 >
 > **Returns** `number`
 
@@ -60,7 +60,7 @@
 >
 > Check if all elements in list are identical
 >
-> `list` a list
+>- `list` a list
 >
 > **Returns** `:true` or `:false`
 
@@ -147,6 +147,46 @@
 >
 > If `condition = :false` **returns** `fail`
 
+## List
+
+### Head
+
+> ```
+> Head -> list => value | :none
+> ```
+>
+> Gets the head of a list
+>
+>- `list` a list
+>
+> **Returns** `value` or `:none` (if list is empty)
+
+### Tail
+
+> ```
+> Tail -> list => list | :none  
+> ```
+>
+> Gets the tail of a list
+>
+>- `list` a list
+>
+> **Returns** `list` or `:none` (if list has less or equal than 1 elements)
+
+### Search
+
+> ```
+> Search -> list target => number | :none
+> ```
+>
+> Searches for a specific item in list. Returns index of this item
+>
+>- `list` a list
+>- `target` Any value
+>
+> **Returns** `number`
+
+
 ## Api
 
 ### Route
@@ -157,7 +197,7 @@
 >
 > Resolve a url and execute the correct route
 >
-> `url` a string in the format `/.../.../...`
-> `function` a function (with the parameters `url`, args)
+>- `url` a string in the format `/.../.../...`
+>- `function` a function (with the parameters `url`, args)
 >
 > **Returns** `value`
