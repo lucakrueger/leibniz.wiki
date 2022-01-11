@@ -1,21 +1,98 @@
 # Standard Library
 
+## Builtin
+
+### Print
+
+> ```
+> print -> value => :ok
+> ```
+>
+>- `value` Any value
+>
+> Prints `value`
+>
+> **Returns** `:ok`
+
+### Splice
+
+> ```
+> splice -> list start end => list | error
+> ```
+>
+> Splices list, removes all items < start and >= end
+>
+> Example: `splice -> [1, 2, 3, 4, 5] 1 4` returns `[2, 3, 4]`
+>
+>- `list` a list
+>- `start` a number, start index
+>- `end` a number, end index
+>
+> **Returns** `list`
+
+### Foreach
+
+> ```
+> foreach -> list function => value | :none
+> ```
+>
+> Goes over every item in `list` and executes `function`. The returning value will be the next result. If the end is reached, `result` will be returned
+>
+>- `list` a list
+>- `function` a functions (with the parameters `elem, index, list, result` defined) Example: `iter -> elem index list result`
+> - - `elem` Current element
+> - - `index` Current index
+> - - `list` Whole list
+> - - `result` Current result, after foreach function finished this value will be returned
+>
+> **Returns** `value` or `:none`
+
+> ```
+> foreachspec -> list function first => value
+> ```
+>
+> Its essentially the same as `foreach`. It is just possible to specify the first value of result.
+>
+>- `list` see `foreach`
+>- `function` see `foreach`
+>- `first` Any value. First value of `result`
+>
+> **Returns** `value`
+
+> ```
+> foreachls -> list function => list
+> ```
+>
+> Its essentially the same as `foreach`. It just stores all the returning values in a list. Returns this list in the end.
+>
+>- `list` see `foreach`
+>- `function` see `foreach`
+>
+> **Returns** `list`
+
 ## Std
 
 ### If-Else
 
 > ```
-> if -> condition success
+> if -> condition success => success | :none
 > ```
 >
-> If `condition = :true` returns value `success`
+>- `condition` either `:true` or `:false`
+>- `success` Any value
 >
-> If `condition = :false` returns `:none`
+> If `condition = :true` **returns** `success`
+>
+> If `condition = :false` **returns** `:none`
 
 > ```
-> if -> condition success fail
+> if -> condition success fail => success | fail
 > ```
 >
-> If `condition = :true` returns value `success`
+>- `condition` either `:true` or `:false`
+>- `success` Any value
+>- `fail` Any value
 >
-> If `condition = :false` returns value `fail`
+> If `condition = :true` **returns** `success`
+>
+> If `condition = :false` **returns** `fail`
