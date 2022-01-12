@@ -188,6 +188,8 @@
 
 ## Maths
 
+### Set
+
 > ```
 > Set -> ls => :true | :false
 > ```
@@ -198,6 +200,8 @@
 >- `ls` a list of `:true | :false`
 >
 > **Returns** `:true` or `:false`
+
+### Sum
 
 > ```
 > Sum -> start end function => number
@@ -220,6 +224,8 @@
 > `ls` a list
 >
 > **Returns** `number`
+
+### Product
 
 > ```
 > Product -> start end function => number
