@@ -195,7 +195,7 @@
 > Example: `(Set: [(x < 10), (x = x**2)])`
 > Checks if all conditions in list/set are true
 >
-> `ls` a list of `:true | :false`
+>- `ls` a list of `:true | :false`
 >
 > **Returns** `:true` or `:false`
 
