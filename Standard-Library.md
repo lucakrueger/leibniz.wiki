@@ -186,6 +186,62 @@
 >
 > **Returns** `number`
 
+## Maths
+
+> ```
+> Set -> ls => :true | :false
+> ```
+>
+> Example: `(Set: [(x < 10), (x = x**2)])`
+> Checks if all conditions in list/set are true
+>
+> `ls` a list of `:true | :false`
+>
+> **Returns** `:true` or `:false`
+
+> ```
+> Sum -> start end function => number
+> ```
+>
+> Calculates the sum of a function. Equivalent to Sigma in mathematics
+>
+>- `start` starting number
+>- `end` ending number
+>- `function` a function (with the parameters, `elem, index, list, result`)
+>
+> **Returns** `number`
+
+> ```
+> Sumls -> ls => number
+> ```
+>
+> Sum of all elements in a list
+>
+> `ls` a list
+>
+> **Returns** `number`
+
+> ```
+> Product -> start end function => number
+> ```
+>
+> Calculates the product of a function. Equivalent to Big-Pi in mathematics
+>
+>- `start` starting number
+>- `end` ending number
+>- `function` a function (with the parameters `elem, index, list, result`)
+>
+> **Returns** `number`
+
+> ```
+> Productls -> ls => number
+> ```
+>
+> Product of all the elements in list
+>
+>- `ls` a list
+>
+> **Returns** `number`
 
 ## Api
 
