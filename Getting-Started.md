@@ -64,6 +64,6 @@ The last one, other than string, that store a string of text, will store their o
 
 Now that you know the basics, you can write your first function.
 
-The default function that gets executed if you run your script is 'main'.
+The default function that gets executed if you run your script is `main`.
 
 To get started create a new main function without any parameters and run the script.
