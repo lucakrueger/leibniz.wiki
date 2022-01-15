@@ -64,7 +64,7 @@ As before, we then create a condition, in this case it is `x < y` or because `y`
 
 Now we can change `max` on the fly by just calling the function.
 
-## Sets with return values
+### Sets with return values
 
 When all conditions are met, we normally would add the current element to the resulting list, but in some cases this is not very helpful.
 Thats why it's also possible to return a custom return value.
