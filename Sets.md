@@ -64,10 +64,37 @@ As before, we then create a condition, in this case it is `x < y` or because `y`
 
 Now we can change `max` on the fly by just calling the function.
 
-## Sets with return values (advanced)
+## Sets with return values
 
 When all conditions are met, we normally would add the current element to the resulting list, but in some cases this is not very helpful.
 Thats why it's also possible to return a custom return value.
 
 To demonstrate this, we will create a little function to search a list for a specific element, and return the index
 
+```
+Search -> list target => ...
+```
+
+The set is pretty similar to the ones we created before.
+
+```
+{iter tar | iter <- list, tar => target, (iter = tar) | index}
+```
+
+This is pretty self explanatory, if you know the basics of sets.
+The only difference is the end of the set.
+
+```
+| index
+```
+
+It just means that we want to add the current index to the resulting array if all conditions are met, in this case if the current element equals to the target.
+
+But `index` is not defined? How is it possible to use it?
+There are some variables that are automatically initialised in a set. These are:
+```
+elem - the current element, the same as the iterator
+index - the current index (number)
+list - the whole input list
+result - the list containing all the results so far
+```
