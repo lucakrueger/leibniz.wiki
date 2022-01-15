@@ -54,8 +54,16 @@ The language has a handful of datatypes. Such as:
 strings
 numbers
 arrays
-atoms
+atoms (created by writing :name)
 ```
 
 3 of the 4 Datatypes are the typical types you will find in every language.
 The last one, other than string, that store a string of text, will store their own name. This can be useful for pattern matching or comparisons.
+
+## Main function
+
+Now that you know the basics, you can write your first function.
+
+The default function that gets executed if you run your script is 'main'.
+
+To get started create a new main function without any parameters and run the script.
