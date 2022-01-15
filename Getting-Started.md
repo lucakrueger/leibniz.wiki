@@ -58,6 +58,4 @@ atoms
 ```
 
 3 of the 4 Datatypes are the typical types you will find in every language.
-The last one is based on a concept from the Erlang programming language.
-
-An atom stores their own name.
+The last one, other than string, that store a string of text, will store their own name. This can be useful for pattern matching or comparisons.
