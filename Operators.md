@@ -1,6 +1,6 @@
 # Operators
 
-## Syntax
+## General Syntax
 
 ```
 (a = b)
