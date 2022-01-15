@@ -2,7 +2,7 @@
 
 ## Philosophy
 
-The language is a general purpose functional programming language.
+Leibniz is a general purpose functional programming language.
 It is designed to be a light introduction into this paradigm without a steep learning curve.
 
 ## Functions
