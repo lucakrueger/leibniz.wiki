@@ -1,265 +1,577 @@
 # Standard Library
 
-## Builtin (always bundled, can't be imported)
+## Range
 
-### Print
-
-> ```
-> print -> value => value
-> ```
->
->- `value` Any value
->
-> Prints `value`
->
-> **Returns** `value` (same valued that was supplied as parameter)
-
-### Call
-
-> ```
-> call -> function list => value
-> ```
->
-> Calls a function with given arguments
->
->- `function` function with supplied arguments as parameters
->- `list` a list
->
-> **Returns** `value` The returned value of the called function
 
 ### Range
 
 > ```
-> range -> min max => list
+> Range -> start end => list
 > ```
 >
-> Creates a list containing all whole numbers between `min` and `max`
+> Generates a range between two values with a step size of one
 >
->- `min` Number
->- `max` Number
+>- start Starting number
+>- end Ending number
 >
 > **Returns** `list`
 
-### Len
+### Range
 
 > ```
-> len -> list => number
+> Range -> start end step => list
 > ```
 >
-> Get the length of a list
+> Generates a range between two values using a specific step size
 >
->- `list` a list
->
-> **Returns** `number`
-
-### Identical
-
-> ```
-> identical -> list => :true | :false
-> ```
->
-> Check if all elements in list are identical
->
->- `list` a list
->
-> **Returns** `:true` or `:false`
-
-### Splice
-
-> ```
-> splice -> list start end => list | error
-> ```
->
-> Splices list, removes all items < start and >= end
->
-> Example: `splice -> [1, 2, 3, 4, 5] 1 4` returns `[2, 3, 4]`
->
->- `list` a list
->- `start` a number, start index
->- `end` a number, end index
+>- start Starting number
+>- end Ending number
+>- step Step size
 >
 > **Returns** `list`
 
-### Foreach
+## Enum
+
+
+### enum
 
 > ```
-> foreach -> list function => value | :none
+> enum -> values => enum
 > ```
 >
-> Goes over every item in `list` and executes `function`. The returning value will be the next result. If the end is reached, `result` will be returned
+> Create an enum
 >
->- `list` a list
->- `function` a function (with the parameters `elem, index, list, result` defined). Example: `iter -> elem index list result`
-> - - `elem` Current element
-> - - `index` Current index
-> - - `list` Whole list
-> - - `result` Current result, after foreach function finished this value will be returned
+>- values Either a list containing all keys or a two dimensional list containing keys and their corresponding values
 >
-> **Returns** `value` or `:none`
+> **Returns** `enum`
+
+### isEnum
 
 > ```
-> foreachspec -> list function first => value
+> isEnum -> value enum => any | none
 > ```
 >
-> Its essentially the same as `foreach`. It is just possible to specify the first value of result.
+> Checks if value is part of an Enum
 >
->- `list` see `foreach`
->- `function` see `foreach`
->- `first` Any value. First value of `result`
+>- value Any value
+>- enum An Enum
 >
-> **Returns** `value`
+> **Returns** `any | none`
+
+## Map
+
+
+### Map
 
 > ```
-> foreachls -> list function => list
+> Map => map
 > ```
 >
-> Its essentially the same as `foreach`. It just stores all the returning values in a list. Returns this list in the end.
+> Creates a Map
 >
->- `list` see `foreach`
->- `function` see `foreach`
 >
-> **Returns** `list`
-
-## Std
-
-### If-Else
-
-> ```
-> if -> condition success => success | :none
-> ```
->
->- `condition` either `:true` or `:false`
->- `success` Any value
->
-> If `condition = :true` **returns** `success`
->
-> If `condition = :false` **returns** `:none`
-
-> ```
-> if -> condition success fail => success | fail
-> ```
->
->- `condition` either `:true` or `:false`
->- `success` Any value
->- `fail` Any value
->
-> If `condition = :true` **returns** `success`
->
-> If `condition = :false` **returns** `fail`
-
-## List
-
-### Head
-
-> ```
-> Head -> list => value | :none
-> ```
->
-> Gets the head of a list
->
->- `list` a list
->
-> **Returns** `value` or `:none` (if list is empty)
-
-### Tail
-
-> ```
-> Tail -> list => list | :none  
-> ```
->
-> Gets the tail of a list
->
->- `list` a list
->
-> **Returns** `list` or `:none` (if list has less or equal than 1 elements)
-
-### Search
-
-> ```
-> Search -> list target => number | :none
-> ```
->
-> Searches for a specific item in list. Returns index of this item
->
->- `list` a list
->- `target` Any value
->
-> **Returns** `number`
-
-## Maths
+> **Returns** `map`
 
 ### Set
 
 > ```
-> Set -> ls => :true | :false
+> Set -> map key value => map
 > ```
 >
-> Example: `(Set: [(x < 10), (x = x**2)])`
-> Checks if all conditions in list/set are true
+> Set a key from a map to a value
 >
->- `ls` a list of `:true | :false`
+>- map A map
+>- key Key name
+>- value Any value
 >
-> **Returns** `:true` or `:false`
+> **Returns** `map`
+
+### Get
+
+> ```
+> Get -> map key => any
+> ```
+>
+> Get a value from map by key name
+>
+>- map A map
+>- key Key name
+>
+> **Returns** `any`
+
+## Trig
+
+
+### sind
+
+> ```
+> sind -> x => number
+> ```
+>
+> Sine in degrees
+>
+>- x Number
+>
+> **Returns** `number`
+
+### cosd
+
+> ```
+> cosd -> x => number
+> ```
+>
+> Cosine in degrees
+>
+>- x Number
+>
+> **Returns** `number`
+
+### tand
+
+> ```
+> tand -> x => number
+> ```
+>
+> Tan in degrees
+>
+>- x Number
+>
+> **Returns** `number`
+
+### sinr
+
+> ```
+> sinr -> x => number
+> ```
+>
+> Sine in rad
+>
+>- x Number
+>
+> **Returns** `number`
+
+### cosr
+
+> ```
+> cosr -> x => number
+> ```
+>
+> Cosine in rad
+>
+>- x Number
+>
+> **Returns** `number`
+
+### tanr
+
+> ```
+> tanr -> x => number
+> ```
+>
+> Tan in rad
+>
+>- x Number
+>
+> **Returns** `number`
+
+### arsin
+
+> ```
+> arsin -> x => number
+> ```
+>
+> Arcsine in rad
+>
+>- x Number
+>
+> **Returns** `number`
+
+### degreeToRad
+
+> ```
+> degreeToRad -> x => number
+> ```
+>
+> Converts degrees to rad
+>
+>- x Number
+>
+> **Returns** `number`
+
+### degreeToRad
+
+> ```
+> degreeToRad -> x => number
+> ```
+>
+> Converts rad to degrees
+>
+>- x Number
+>
+> **Returns** `number`
+
+## Strings
+
+
+### Chars
+
+> ```
+> Chars -> s => list
+> ```
+>
+> Splits a string into its characters
+>
+>- s Any string
+>
+> **Returns** `list`
+
+### Split
+
+> ```
+> Split -> st target => list
+> ```
+>
+> Splits a string into multiple parts
+> The division is done by searching for a specific target
+>
+>- st Any string
+>- target Target at which the string should be splitted
+>
+> **Returns** `list`
+
+### Remove
+
+> ```
+> Remove -> str target => string
+> ```
+>
+> Removes any instance of a specific character from a string
+>
+>- str Any string
+>- target Any character
+>
+> **Returns** `string`
+
+### Find
+
+> ```
+> Find -> str target => number | none
+> ```
+>
+> Finds a specific character in a string
+> Returns the index of the first instace found
+>
+>- str Any string
+>- target Any character
+>
+> **Returns** `number | none`
+
+### Findls
+
+> ```
+> Findls -> str target => list
+> ```
+>
+> Finds a specific character in a string
+> Returns all indices where an instance was found
+>
+>- str Any string
+>- target Any character
+>
+> **Returns** `list`
+
+## Random
+
+
+### Random
+
+> ```
+> Random -> min max => number
+> ```
+>
+> Generates random number from a range
+>
+>- min Minimum
+>- max Maximum
+>
+> **Returns** `number`
+
+### Randomls
+
+> ```
+> Randomls -> length min max => list
+> ```
+>
+> Generates a list random number from a range
+>
+>- length List length
+>- min Minimum
+>- max Maximum
+>
+> **Returns** `list`
+
+## Expressions
+
+
+### if
+
+> ```
+> if -> cond result else => any
+> ```
+>
+> Checks if value is true or false
+>
+>- cond Boolean
+>- result Return value if cond is true
+>- else Return value if cond is false
+>
+> **Returns** `any`
+
+### if
+
+> ```
+> if -> cond result => any | none
+> ```
+>
+> Checks if value is true or false
+>
+>- cond Boolean
+>- result Return value if cond is true
+>
+> **Returns** `any | none`
+
+### for
+
+> ```
+> for -> max fun => list
+> ```
+>
+> A functional for loop starting at index zero
+>
+>- max Max value for index
+>- fun Function takes elem index list result
+>
+> **Returns** `list`
+
+## List
+
+
+### Head
+
+> ```
+> Head -> ls => any | none
+> ```
+>
+> Get head of a list
+>
+>- ls A list
+>
+> **Returns** `any | none`
+
+### Tail
+
+> ```
+> Tail -> ls => list
+> ```
+>
+> Get tail of a list
+>
+>- ls A list
+>
+> **Returns** `list`
+
+### Search
+
+> ```
+> Search -> ls target => number | none
+> ```
+>
+> Searches list for a target
+> Returns index where target is found
+>
+>- ls A list
+>- target Any value
+>
+> **Returns** `number | none`
+
+### Searchls
+
+> ```
+> Searchls -> ls target => list
+> ```
+>
+> Searches list for a target
+> Returns all indices where target is found
+>
+>- ls A list
+>- target Any value
+>
+> **Returns** `list`
+
+### for
+
+> ```
+> for -> ls start end f => list
+> ```
+>
+> Go over list
+> Executes a function with the current element
+>
+>- ls A list
+>- start Start index
+>- end End index
+>- f Function. takes elem index list result
+>
+> **Returns** `list`
+
+### Length
+
+> ```
+> Length -> ls => number
+> ```
+>
+> Get length of a list
+>
+>- ls A list
+>
+> **Returns** `number`
+
+### qsort
+
+> ```
+> qsort -> ls => list
+> ```
+>
+> Sorts a list using quicksort
+>
+>- ls A list
+>
+> **Returns** `list`
+
+### Reverse
+
+> ```
+> Reverse -> ls => list
+> ```
+>
+> Reverses a list
+>
+>- ls A list
+>
+> **Returns** `list`
+
+### Shift
+
+> ```
+> Shift -> ls => list
+> ```
+>
+> Shifts a list to the left by one
+>
+>- ls A list
+>
+> **Returns** `list`
+
+### Index
+
+> ```
+> Index -> ls i => any
+> ```
+>
+> Get value of element in list by index
+>
+>- ls A list
+>- i Index
+>
+> **Returns** `any`
+
+### Last
+
+> ```
+> Last -> ls => any | none
+> ```
+>
+> Get last element of a list
+>
+>- ls A list
+>
+> **Returns** `any | none`
+
+### Join
+
+> ```
+> Join -> ls => any
+> ```
+>
+> Joins all elements of a list
+>
+>- ls A list
+>
+> **Returns** `any`
+
+## Maths
+
+
+### Set
+
+> ```
+> Set -> ls => true | false
+> ```
+>
+> Check if a set is valid
+>
+>- ls List
+>
+> **Returns** `true | false`
 
 ### Sum
 
 > ```
-> Sum -> start end function => number
+> Sum -> j n f => number
 > ```
 >
-> Calculates the sum of a function. Equivalent to Sigma in mathematics
+> Goes over range and sums all results by function
 >
->- `start` starting number
->- `end` ending number
->- `function` a function (with the parameters, `elem, index, list, result`)
+>- j Starting number
+>- n Ending number
+>- f Function takes elem index array result
 >
 > **Returns** `number`
+
+### Sumls
 
 > ```
 > Sumls -> ls => number
 > ```
 >
-> Sum of all elements in a list
+> Goes over a list and sums all values
 >
-> `ls` a list
+>- ls A list
 >
 > **Returns** `number`
 
 ### Product
 
 > ```
-> Product -> start end function => number
+> Product -> j n f => number
 > ```
 >
-> Calculates the product of a function. Equivalent to Big-Pi in mathematics
+> Goes over range and multiplies all results by function
 >
->- `start` starting number
->- `end` ending number
->- `function` a function (with the parameters `elem, index, list, result`)
+>- j Starting number
+>- n Ending number
+>- f Function takes elem index array result
 >
 > **Returns** `number`
 
+### Prodcutls
+
 > ```
-> Productls -> ls => number
+> Prodcutls -> ls => number
 > ```
 >
-> Product of all the elements in list
+> Goes over a list and multiplies all values
 >
->- `ls` a list
+>- ls A list
 >
 > **Returns** `number`
-
-## Api
-
-### Route
-
-> ```
-> route -> url function => value
-> ```
->
-> Resolve a url and execute the correct route
->
->- `url` a string in the format `/.../.../...`
->- `function` a function (with the parameters `url`, args)
->
-> **Returns** `value`
