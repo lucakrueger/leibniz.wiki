@@ -1,18 +1,5 @@
 # Standard Library
 
-## main
-
-### main
-
-> ```
-> main => number | none
-> ```
->
-> Main Function
->
->
-> **Returns** `number | none`
-
 ## Builtin (always bundled, can't be imported)
 
 ### Print
